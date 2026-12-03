@@ -1,5 +1,6 @@
 import { Github, Linkedin, Rss } from "lucide-react";
 import { site } from "@/lib/site";
+import { Mail, Link } from "lucide-react";
 
 const a = "inline-flex items-center gap-1.5 transition-colors hover:text-ink";
 
@@ -13,14 +14,19 @@ export default function Footer() {
             <Rss size={14} strokeWidth={1.5} aria-hidden /> RSS
           </a>
           <a className={a} href={site.github}>
-            <Github size={14} strokeWidth={1.5} aria-hidden /> GitHub
+            <Github size={14} strokeWidth={1.5} aria-hidden /> 
           </a>
           <a className={a} href={site.linkedin}>
-            <Linkedin size={14} strokeWidth={1.5} aria-hidden /> LinkedIn
+            <Linkedin size={14} strokeWidth={1.5} aria-hidden /> 
+          </a>
+          <a className={a} href={site.email}>
+            <Mail size={14} strokeWidth={1.5} aria-hidden /> 
+          </a>
+          <a className={a} href={site.website}>
+            <Link size={14} strokeWidth={1.5} aria-hidden /> 
           </a>
         </p>
       </div>
-      <p className="mt-3 italic">Built with curiosity.</p>
     </footer>
   );
 }

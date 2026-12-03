@@ -12,6 +12,7 @@ import Progress from "@/components/Progress";
 import CopyLink from "@/components/CopyLink";
 import { getAllPosts, getPost, fmtDate } from "@/lib/posts";
 import { site } from "@/lib/site";
+import { ArrowBigRight,ArrowBigLeft } from "lucide-react";
 
 export const generateStaticParams = () => getAllPosts().map((p) => ({ slug: p.slug }));
 
@@ -54,9 +55,9 @@ export default function Page({ params }: { params: { slug: string } }) {
       <Progress />
       <header>
         <p className="font-sans text-xs text-muted"><Link className="hover:text-ink" href={`/essays?category=${encodeURIComponent(p.category)}`}>{p.category}</Link></p>
-        <h1 className="mt-3 text-[2.4rem] font-semibold leading-[1.15] sm:text-[3rem]">{p.title}</h1>
-        <p className="mt-4 text-xl italic text-muted">{p.description}</p>
-        <p className="mt-5 flex flex-wrap gap-x-4 font-sans text-xs text-muted">
+        <h3 className="mt-3 text-[1.4rem] font-semibold leading-[1.15] sm:text-[3rem]">{p.title}</h3>
+        <p className="mt-2 text-xl italic text-muted">{p.description}</p>
+        <p className="mt-3 flex flex-wrap gap-x-4 font-sans text-xs text-muted">
           <span>By Roshan Bhatta</span>
           <time dateTime={p.date}>{fmtDate(p.date)}</time>
           <span>{p.minutes} min read</span>
@@ -80,8 +81,8 @@ export default function Page({ params }: { params: { slug: string } }) {
         <MDXRemote source={p.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [rehypeSlug, rehypeKatex, [rehypeHighlight, { detect: false }]] } }} />
       </div>
       <nav aria-label="More essays" className="mt-20 grid gap-6 border-t border-rule pt-6 font-sans text-sm sm:grid-cols-2">
-        <div>{newer && <Link href={`/essays/${newer.slug}`} className="group block"><span className="text-xs text-muted">Newer</span><span className="mt-1 block font-serif text-lg transition-colors group-hover:text-accent">{newer.title}</span></Link>}</div>
-        <div className="sm:text-right">{older && <Link href={`/essays/${older.slug}`} className="group block"><span className="text-xs text-muted">Older</span><span className="mt-1 block font-serif text-lg transition-colors group-hover:text-accent">{older.title}</span></Link>}</div>
+        <div>{newer && <Link href={`/essays/${newer.slug}`} className="group block"><span className="text-xs text-muted"><ArrowBigRight size={14} /></span><span className="mt-1 block font-serif text-lg transition-colors group-hover:text-accent">{newer.title}</span></Link>}</div>
+        <div className="sm:text-right">{older && <Link href={`/essays/${older.slug}`} className="group block"><span className="text-xs text-muted"><ArrowBigLeft size={14} /></span><span className="mt-1 block font-serif text-lg transition-colors group-hover:text-accent">{older.title}</span></Link>}</div>
       </nav>
     </article>
   );
