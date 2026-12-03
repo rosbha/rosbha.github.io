@@ -4,7 +4,7 @@ import path from "path";
 import matter from "gray-matter";
 
 export const CATEGORIES = [
-  "Science & Mathematics",
+  "Computer Science & Mathematics",
   "Artificial Intelligence",
   "Human Mind & Cognition",
   "Philosophy",
