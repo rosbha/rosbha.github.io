@@ -5,8 +5,7 @@ export const metadata: Metadata = { title: "Essays" };
 export default function Page() {
   return (
     <>
-      <h1 className="mt-6 text-4xl">Essays</h1>
-      <div className="mt-8"><PostList posts={getMetas().filter((p) => p.kind === "essay")} categories={CATEGORIES} /></div>
+      <div className="mt-2"><PostList posts={getMetas().filter((p) => p.kind === "essay")} categories={CATEGORIES} /></div>
     </>
   );
 }

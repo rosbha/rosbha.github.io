@@ -1,0 +1,175 @@
+---
+title: "Beyond Straight Line: Unlocking Complexity with Activation Function"
+description: "Exploring the role of activation functions in neural networks."
+date: 2026-12-11
+kind: "essay"
+category: "Artificial Intelligence"
+---
+
+# Beyond Straight Line: Unlocking Complexity with Activation Function
+
+## Introduction
+
+Imagine you are building a house and you are only allowed to use straight blocks (wood). You could make a box, but never a dome, arch, curve, or staircase. A neural network faces a similar limitation without its shaping tool, also known as the **activation function**.
+
+If you are already familiar with neural networks, you can jump directly to the [Core Problem](#core-problem) section below.
+
+## Background
+
+In the last five years, the field of AI has been growing exponentially, in unpredictable directions. At the heart of this remarkable progress lies a powerful class of models known as **neural networks**. Neural networks are computational structures inspired by the human nervous system. Like humans, an artificial neural network can learn patterns, recognize relationships, and make remarkable decisions with the help of many neurons (the small parts of a neural network).
+
+So let's understand the neuron first.
+ ![Figure 1: Neuron (without activation function)](/images/beyond.png) 
+
+*Figure 1: Neuron (without activation function)*
+
+Where `x = [x1, x2, …, xn]`
+
+This vector represents either the outputs from the previous layer or the raw input features if this is the first layer.
+
+And where `w = [w1, w2, …, wn]`
+
+Each weight (`w1`, `w2`, …) controls the influence of the corresponding input (`x1`, `x2`, …) on the neuron. The output decides the decision.
+
+Combining many neurons, we get the neural network.
+
+![Figure 2: Neural network](/images/neuralnetwork.jpg)
+
+*Figure 2: Neural network*
+
+## Core Problem
+
+At the core of a neural network, each individual neuron performs a simple linear calculation, as shown in Figure 1. So the main question is: *"How do these simple units combine to solve incredibly complex problems?"* The answer lies in the activation function.
+
+### Problem 1: Linear Foundation of the Neuron
+
+In Figure 1, the output is linear, i.e. the relationship between inputs and output is a straight line (or hyperplane). Without an activation function, a neuron simply outputs a weighted sum of its inputs plus a bias:
+
+```
+y = w1*x1 + w2*x2 + b
+```
+
+This is a linear equation.
+
+Suppose a network has one hidden layer, and all neurons use `f(z) = z`.
+
+Hidden layer:
+
+```
+h1 = w11*x1 + w12*x2 + b1
+h2 = w21*x1 + w22*x2 + b2
+```
+
+Output layer:
+
+```
+y = W1*h1 + W2*h2 + B
+```
+
+Substituting:
+
+```
+y = (W1*w11 + W2*w21)*x1 + (W1*w12 + W2*w22)*x2 + (W1*b1 + W2*b2 + B)
+```
+
+Let:
+
+```
+W1' = W1*w11 + W2*w21
+W2' = W1*w12 + W2*w22
+B'  = W1*b1 + W2*b2 + B
+```
+
+Thus:
+
+```
+y = W1'*x1 + W2'*x2 + B'
+```
+
+This is still linear. No matter how many linear layers we stack, the entire network collapses into a single linear transformation.
+
+**Limitation:** Real-world problems such as circular boundaries and XOR are not linearly separable.
+
+## Solution
+
+### Activation Function as the Non-Linear Breakthrough
+
+To solve the problem we faced earlier, the activation function plays a crucial role. After the weighted sum `z`, an activation function `f` is applied: `a = f(z)`, which is non-linear.
+
+By definition:
+
+> An activation function is a mathematical function that adds non-linearity to a neuron's output, allowing a neural network to learn complex patterns instead of just straight-line relationships.
+![Neural Network with Activation Function](/images/activation.jpg)
+
+A non-linear output is produced using a non-linear activation function. For example, using **ReLU** (a type of activation function):
+
+```
+z = w1*x1 + w2*x2 + b
+y = max(0, z)
+```
+
+This introduces a "bend" in the function and allows more complex relationships.
+
+Stacking layers with non-linear activations creates a composition of non-linear transformations. Even though each neuron may produce a simple piecewise-linear function (in the case of ReLU), the entire network can approximate highly complex functions.
+
+Consider the XOR problem, which cannot be solved with a simple linear function. Let's apply ReLU.
+
+
+![Figure 3: XOR](/images/xor.png) 
+
+*Figure 3: XOR*
+
+These points cannot be separated by a single straight line. A small neural network with two hidden neurons and non-linear activations can solve XOR.
+
+### Example Network Solving XOR
+
+**Hidden neuron 1:**
+
+```
+w11 = 1, w12 = 1, b1 = -0.5
+z1 = x1 + x2 - 0.5
+h1 = max(0, z1)
+```
+
+**Hidden neuron 2:**
+
+```
+w21 = 1, w22 = 1, b2 = -1.5
+z2 = x1 + x2 - 1.5
+h2 = max(0, z2)
+```
+
+**Output neuron:**
+
+```
+W1 = 1, W2 = -2, B = 0
+y = max(0, 1*h1 - 2*h2)
+```
+
+**Evaluating:**
+
+- Input `(0, 0)`: `h1 = 0`, `h2 = 0` → `y = 0`
+- Input `(0, 1)`: `h1 = 0.5`, `h2 = 0` → `y = 0.5` (interpreted as 1)
+- Input `(1, 0)`: `h1 = 0.5`, `h2 = 0` → `y = 0.5` (interpreted as 1)
+- Input `(1, 1)`: `h1 = 1.5`, `h2 = 0.5` → `y = 0.5`
+
+### In Summary
+
+- Linear networks produce only straight-line boundaries, no matter how deep.
+- Non-linear activations allow curved, segmented, and highly complex boundaries.
+- Non-linearity is what gives neural networks the expressive power needed for real-world tasks.
+
+## Some Activation Functions
+
+### 1. Sigmoid Activation Function
+![Figure 3: XOR](/images/activation1.jpg) 
+
+
+### 2. Hyperbolic Tangent (Tanh) Function
+
+{/* TODO: add content / plot for Tanh */}
+![Figure 3: XOR](/images/activation2.jpg) 
+
+## Summary
+
+In essence, activation functions are the secret sauce that transforms a neural network from a collection of simple linear equations into a powerful engine capable of learning intricate, non-linear patterns.
